@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medication Interaction - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container" style="min-height:auto; padding:50px; flex-direction:column; text-align:center;">
+    <h2 style="color:#12365f; margin-bottom:10px;" id="welcome"></h2>
+    <p class="subtitle">You are logged in.</p>
+    <button class="login-btn" style="max-width:200px; margin:0 auto;" onclick="logout()">Log out</button>
+</div>
+
+<script src="auth.js"></script>
+<script>
+    const session = getSession();
+    if (!session) location.href = "index.html";
+    else document.getElementById("welcome").textContent = "Welcome, " + session.name + "!";
+</script>
+</body>
+</html>

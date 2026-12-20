@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Medication Interaction - Reset Password</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="container">
+
+    <div class="left-panel">
+        <div class="medical-icon">⚕</div>
+        <h1>Medication Interaction</h1>
+        <p>Check. Be Safe. Stay Healthy.</p>
+    </div>
+
+    <div class="right-panel">
+        <h2>Reset Password</h2>
+        <p class="subtitle">Enter your email and a new password</p>
+        <div class="alert" id="alert"></div>
+
+        <form id="forgotForm" novalidate>
+            <div class="input-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" placeholder="Enter your email">
+                <small class="error" id="emailError"></small>
+            </div>
+            <div class="input-group">
+                <label for="password">New Password</label>
+                <div class="input-wrap">
+                    <input type="password" id="password" placeholder="At least 8 characters">
+                    <button type="button" class="toggle" id="togglePass">Show</button>
+                </div>
+                <small class="error" id="passwordError"></small>
+            </div>
+            <button type="submit" class="login-btn">Reset Password</button>
+        </form>
+
+        <p class="signup"><a href="index.html">Back to login</a></p>
+    </div>
+
+</div>
+
+<script src="auth.js"></script>
+<script>
+    enableToggle("togglePass", "password");
+    clearErrorsOnInput();
+
+    document.getElementById("forgotForm").addEventListener("submit", async function (e) {
+        e.preventDefault();
+
+        if (![checkEmail("email"), checkPassword("password")].every(Boolean)) return;
+
+        const email = document.getElementById("email").value.trim().toLowerCase();
+        const users = loadUsers();
+
+        if (!users[email]) {
+            showAlert("No account found with this email.", "err");
+            return;
+        }
+
+        users[email].hash = await hash(document.getElementById("password").value);
+        saveUsers(users);
+        location.href = "index.html?reset=1";
+    });
+</script>
+</body>
+</html>
