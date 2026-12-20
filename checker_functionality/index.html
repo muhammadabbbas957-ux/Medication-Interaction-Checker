@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Medication Interaction</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/PapaParse/5.4.1/papaparse.min.js"></script>
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Medication Interaction</h1>
+
+        <p class="subtitle">
+            Check potential interactions between medicines
+        </p>
+
+        <p id="databaseStatus" class="database-status">
+            Loading medication database...
+        </p>
+
+        <div class="medicine-section">
+
+            <label for="medicineInput">Enter Medicine Name</label>
+
+            <div class="input-area">
+
+                <input
+                    type="text"
+                    id="medicineInput"
+                    list="medicineSuggestions"
+                    placeholder="Search medicine..."
+                    autocomplete="off"
+                >
+
+                <datalist id="medicineSuggestions"></datalist>
+
+                <button id="addBtn" disabled>
+                    Add Medicine
+                </button>
+
+            </div>
+
+            <div class="medicine-list">
+
+                <h3>Selected Medicines</h3>
+
+                <ul id="medicineList"></ul>
+
+            </div>
+
+            <button id="checkBtn" class="check-btn" disabled>
+                Check Interactions
+            </button>
+
+            <button id="clearBtn" class="clear-btn">
+                Clear All
+            </button>
+
+        </div>
+
+        <div id="result" class="result" aria-live="polite"></div>
+
+        <p class="notice">
+            This system provides information from its supplied dataset.
+            No matching record does not guarantee that a combination
+            is safe. Consult a qualified healthcare professional.
+        </p>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
