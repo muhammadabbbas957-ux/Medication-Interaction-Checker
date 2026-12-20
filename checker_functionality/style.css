@@ -209,3 +209,14 @@ button:disabled {
         font-size: 25px;
     }
 }
+.logout-btn {
+    display: block;
+    margin: 0 0 15px auto;
+    padding: 8px 14px;
+    background: #e5e7eb;
+    color: #333;
+}
+
+.logout-btn:hover {
+    background: #d1d5db;
+}

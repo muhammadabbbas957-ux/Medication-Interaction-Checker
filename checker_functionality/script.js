@@ -361,3 +361,9 @@ medicineInput.addEventListener("keydown", function(event) {
 
 // Load database when page opens
 loadDatabase();
+
+document.getElementById("logoutBtn").addEventListener("click", function () {
+    localStorage.removeItem("mi_session");
+    sessionStorage.removeItem("mi_session");
+    location.href = "../loginPage/index.html";
+});

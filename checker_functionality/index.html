@@ -16,6 +16,7 @@
 <body>
 
     <div class="container">
+        <button id="logoutBtn" class="logout-btn">Log out</button>
 
         <h1>Medication Interaction</h1>
 
@@ -76,6 +77,11 @@
         </p>
 
     </div>
+    <script>
+    if (!(sessionStorage.getItem("mi_session") || localStorage.getItem("mi_session"))) {
+        location.href = "../loginPage/index.html";
+    }
+    </script>
 
     <script src="script.js"></script>
 

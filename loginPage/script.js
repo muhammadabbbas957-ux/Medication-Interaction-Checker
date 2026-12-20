@@ -1,4 +1,4 @@
-if (getSession()) location.href = "dashboard.html";
+if (getSession()) location.href = "../checker_functionality/index.html";
 
 const form = document.getElementById("loginForm");
 const emailInput = document.getElementById("email");
@@ -42,5 +42,5 @@ form.addEventListener("submit", async function (event) {
     const store = rememberBox.checked ? localStorage : sessionStorage;
     store.setItem(SESSION_KEY, JSON.stringify({ email, name: user.name }));
 
-    location.href = "dashboard.html";
+    location.href = "../checker_functionality/index.html";
 });
